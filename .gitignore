@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local env files
+.env
+.env*.local
+
+# Test artifacts & archive backup
+artifacts/
+build-full-stack-lms-application.zip
+*.log
+.DS_Store
+Thumbs.db
