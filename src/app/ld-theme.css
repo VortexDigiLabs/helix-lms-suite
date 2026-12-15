@@ -878,3 +878,95 @@ tbody tr:hover { background: var(--color-navy-3); }
 @media (max-width: 600px) {
   .welcome-art-3d { display: none; }
 }
+
+
+/* Enlarged Course Completion / SCORM Stage + Expand Toggle + Text Lesson Links */
+.course-detail-modal.modal-wide {
+  max-width: min(1320px, 95vw);
+  width: 100%;
+}
+.course-detail-modal.course-detail-expanded {
+  max-width: 98vw;
+  max-height: 96dvh;
+  min-height: 92dvh;
+  padding: 20px 24px;
+}
+.course-detail-modal .lesson-reader {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+.course-detail-modal .scorm-frame {
+  height: clamp(560px, 70vh, 840px);
+}
+.course-detail-modal.course-detail-expanded .scorm-frame {
+  height: clamp(620px, 78vh, 960px);
+}
+.course-detail-modal .pdf-frame {
+  height: clamp(560px, 70vh, 840px);
+}
+.expand-stage-btn {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.lesson-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-teal-1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.lesson-inline-link:hover {
+  color: var(--color-amber-1);
+}
+.lesson-link-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--color-navy);
+  border: 1px solid rgba(43, 224, 206, 0.35);
+  color: var(--color-teal-1);
+}
+.lesson-link-card:hover {
+  background: var(--color-navy-3);
+  border-color: var(--color-teal-2);
+}
+.lesson-link-card > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lesson-link-card strong {
+  font-size: 13px;
+  color: #FFFFFF;
+}
+.lesson-link-card small {
+  font-size: 12px;
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lesson-content-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+.lesson-content-toolbar .field-hint {
+  margin-top: 0;
+}
+@media (max-width: 960px) {
+  .course-detail-modal .lesson-reader {
+    grid-template-columns: 1fr;
+  }
+}

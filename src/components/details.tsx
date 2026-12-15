@@ -13,7 +13,10 @@ import {
   FileText,
   Film,
   GraduationCap,
+  Link2,
   Mail,
+  Maximize2,
+  Minimize2,
   PackageOpen,
   Palette,
   Pencil,
@@ -38,6 +41,35 @@ function lessonTypeIcon(type: string) {
 }
 function lessonTypeLabel(type: string) {
   return type === "video" ? "Video" : type === "presentation" ? "Presentation" : type === "pdf" ? "PDF" : type === "scorm" ? "SCORM" : "Text";
+}
+
+function renderTextWithLinks(text: string) {
+  const pattern = /(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|https?:\/\/[^\s<]+)/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    if (match[2] && match[3]) {
+      parts.push(
+        <a key={key++} href={match[3]} target="_blank" rel="noopener noreferrer" className="lesson-inline-link">
+          {match[2]}<ExternalLink size={12} />
+        </a>
+      );
+    } else {
+      parts.push(
+        <a key={key++} href={match[0]} target="_blank" rel="noopener noreferrer" className="lesson-inline-link">
+          {match[0]}<ExternalLink size={12} />
+        </a>
+      );
+    }
+    lastIndex = pattern.lastIndex;
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
 }
 
 export function CourseDetail({
@@ -85,6 +117,8 @@ export function CourseDetail({
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState("");
 
   const activeLearner = data.learners.find((l) => l.id === learnerId) || null;
   const enrollment = enrolled.find((e) => e.learnerId === learnerId);
@@ -115,15 +149,38 @@ export function CourseDetail({
     }
   }
 
+  async function saveAndContinue() {
+    if (!enrollment || !lesson || busy) return;
+    setBusy(true);
+    setError("");
+    setSaveFeedback("");
+    try {
+      if (!done) {
+        await onToggleLesson(enrollment, lesson.id, true);
+      }
+      if (lessonIndex < course.lessons.length - 1) {
+        setLessonIndex(lessonIndex + 1);
+        setSaveFeedback("Progress saved.");
+      } else {
+        setSaveFeedback("Progress saved — course completed!");
+      }
+    } catch (e) {
+      setError((e as Error).message || "Could not save your progress. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Modal
       title={course.title}
       description={`${course.category} · ${course.lessons.length} lessons · ${course.duration} min`}
       wide
       onClose={onClose}
-      className={`course-detail-modal ${learnerBrand ? "branded" : ""}`}
+      className={`course-detail-modal ${expanded ? "course-detail-expanded" : ""} ${learnerBrand ? "branded" : ""}`}
     >
       <div style={brandStyle(learnerBrand)}>
+        {!expanded && (
         <div className={`course-detail-hero ${course.color} ${heroCoverUrl ? "has-photo" : ""}`}>
           {heroCoverUrl && <img src={heroCoverUrl} alt="" className="course-detail-hero-photo" aria-hidden="true" />}
           <div>
@@ -137,6 +194,7 @@ export function CourseDetail({
           </div>
           {!heroCoverUrl && <CourseArt color={course.color} category={course.category} id={course.id} />}
         </div>
+        )}
 
         <div className="form-tabs detail-tabs">
           <button className={tab === "overview" ? "active" : ""} onClick={() => setTab("overview")}>Overview</button>
@@ -146,6 +204,17 @@ export function CourseDetail({
           {!learnerMode && (
             <button className={tab === "learners" ? "active" : ""} onClick={() => setTab("learners")}>
               Learners<span className="count-bubble">{enrolled.length}</span>
+            </button>
+          )}
+          {tab === "lessons" && (
+            <button
+              type="button"
+              className="button secondary small-button expand-stage-btn"
+              onClick={() => setExpanded((v) => !v)}
+              aria-label={expanded ? "Exit full view" : "Expand lesson view"}
+            >
+              {expanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              {expanded ? "Compact view" : "Expand view"}
             </button>
           )}
         </div>
@@ -313,36 +382,69 @@ export function CourseDetail({
                   )
                 )}
                 {(lesson?.type || "text") === "text" && (
-                  <div className="lesson-text">
-                    {lesson?.content || "This lesson is taking shape. Edit the course to add learning content."}
-                  </div>
+                  <>
+                    <div className="lesson-text">
+                      {renderTextWithLinks(lesson?.content || "This lesson is taking shape. Edit the course to add learning content.")}
+                    </div>
+                    {lesson?.externalUrl && /^https?:\/\//i.test(lesson.externalUrl) && (
+                      <a
+                        href={lesson.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="lesson-link-card"
+                      >
+                        <Link2 size={16} />
+                        <span>
+                          <strong>Reference link</strong>
+                          <small>{lesson.externalUrl}</small>
+                        </span>
+                        <ExternalLink size={15} />
+                      </a>
+                    )}
+                  </>
                 )}
                 {(lesson?.type || "text") !== "text" && lesson?.content && (
-                  <div className="lesson-text media-notes">{lesson.content}</div>
+                  <div className="lesson-text media-notes">{renderTextWithLinks(lesson.content)}</div>
                 )}
 
                 {error && <p className="form-error" role="alert">{error}</p>}
+                {saveFeedback && !error && <p className="form-info" role="status"><Check size={14} />{saveFeedback}</p>}
 
                 <div className="lesson-reader-actions">
                   {enrollment && lesson ? (
-                    <button
-                      className={`button ${done ? "secondary completed-button" : "primary"}`}
-                      disabled={busy}
-                      onClick={async () => {
-                        setBusy(true);
-                        setError("");
-                        try {
-                          await onToggleLesson(enrollment, lesson.id, !done);
-                        } catch (e) {
-                          setError((e as Error).message);
-                        } finally {
-                          setBusy(false);
-                        }
-                      }}
-                    >
-                      {busy ? <Spinner /> : <CircleCheck size={16} />}
-                      {done ? "Completed · Mark incomplete" : "Mark lesson complete"}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        className="button primary"
+                        disabled={busy}
+                        onClick={() => void saveAndContinue()}
+                      >
+                        {busy ? <Spinner /> : <CircleCheck size={16} />}
+                        {lessonIndex < course.lessons.length - 1 ? "Save to Continue" : "Save & Finish Course"}
+                        {lessonIndex < course.lessons.length - 1 && !busy && <ArrowRight size={14} />}
+                      </button>
+                      {done && (
+                        <button
+                          type="button"
+                          className="button secondary completed-button"
+                          disabled={busy}
+                          onClick={async () => {
+                            setBusy(true);
+                            setError("");
+                            setSaveFeedback("");
+                            try {
+                              await onToggleLesson(enrollment, lesson.id, false);
+                            } catch (e) {
+                              setError((e as Error).message);
+                            } finally {
+                              setBusy(false);
+                            }
+                          }}
+                        >
+                          Completed · Mark incomplete
+                        </button>
+                      )}
+                    </>
                   ) : (
                     <span className="field-hint">
                       {enrolled.length ? "Select a learner above to save their progress." : "Enroll a learner to start tracking progress."}
@@ -359,10 +461,10 @@ export function CourseDetail({
                     </button>
                   )}
 
-                  {lessonIndex < course.lessons.length - 1 && (
+                  {!enrollment && lessonIndex < course.lessons.length - 1 && (
                     <button
                       className="text-button green"
-                      onClick={() => { setLessonIndex(lessonIndex + 1); setError(""); }}
+                      onClick={() => { setLessonIndex(lessonIndex + 1); setError(""); setSaveFeedback(""); }}
                     >
                       Next lesson<ArrowRight size={14} />
                     </button>

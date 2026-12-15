@@ -4,7 +4,7 @@ import { Download, FileText, PlayCircle, Presentation, AlertTriangle, RefreshCw,
 import { ReactPptxViewer } from "@extend-ai/react-pptx";
 import "@extend-ai/react-pptx/styles.css";
 import type { Enrollment, Learner, Lesson, MediaAsset, ScormAttempt, ScormPackage } from "@/lib/types";
-import { arrayBufferToBase64, getMediaRecord, getScormFilesByPackage } from "@/lib/idb";
+import { arrayBufferToBase64, getMediaRecord, getScormFilesByPackage, type StoredScormFile } from "@/lib/idb";
 import { useMediaUrl } from "@/lib/use-media-url";
 import { Spinner } from "./ui";
 
@@ -151,12 +151,52 @@ export function PresentationViewer({ asset, onComplete }: { asset: MediaAsset; o
   );
 }
 
-function buildScormBridgeScript(token: string, initialCmi: Record<string, string>) {
+function resolveRelativePath(baseDir: string, rel: string): string {
+  let clean = rel.split("?")[0].split("#")[0].trim();
+  try {
+    clean = decodeURIComponent(clean);
+  } catch {
+    /* keep raw if malformed URI */
+  }
+  const parts = (baseDir ? `${baseDir}/${clean}` : clean).replace(/\\/g, "/").split("/");
+  const out: string[] = [];
+  for (const part of parts) {
+    if (!part || part === ".") continue;
+    if (part === "..") out.pop();
+    else out.push(part);
+  }
+  return out.join("/");
+}
+
+function rewriteCssUrls(
+  cssText: string,
+  cssDir: string,
+  lookupDataUrl: (baseDir: string, rawPath: string) => string | null
+): string {
+  return cssText.replace(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/gi, (full, quote, val) => {
+    const trimmed = String(val || "").trim();
+    if (!trimmed || /^(https?:|data:|blob:|#)/i.test(trimmed)) return full;
+    const resolved = lookupDataUrl(cssDir, trimmed);
+    return resolved ? `url(${quote || '"'}${resolved}${quote || '"'})` : full;
+  });
+}
+
+function buildScormBridgeScript(
+  token: string,
+  initialCmi: Record<string, string>,
+  imageAssetMap: Record<string, string>,
+  baseDir: string
+) {
   const safeCmi = JSON.stringify(initialCmi).replace(/<\//g, "<\\/");
+  const safeAssets = JSON.stringify(imageAssetMap).replace(/<\//g, "<\\/");
+  const safeBaseDir = JSON.stringify(baseDir);
+
   return `<script>
 (function(){
   var TOKEN = ${JSON.stringify(token)};
   var store = ${safeCmi};
+  var ASSETS = ${safeAssets};
+  var BASE_DIR = ${safeBaseDir};
   var lastErr = "0";
   function post(type, payload){
     try { window.parent.postMessage({ __lmsScorm: true, token: TOKEN, type: type, payload: payload }, "*"); } catch(e){}
@@ -183,20 +223,57 @@ function buildScormBridgeScript(token: string, initialCmi: Record<string, string
   };
   window.API = api12;
   window.API_1484_11 = api2004;
+
+  // Resolve dynamically-inserted relative SCORM image paths from the IndexedDB asset map
+  function lookupAsset(raw){
+    if (!raw || /^(https?:|data:|blob:|mailto:|#)/i.test(raw)) return null;
+    var clean = String(raw).split("?")[0].split("#")[0].trim();
+    try { clean = decodeURIComponent(clean); } catch(e){}
+    clean = clean.replace(/\\\\/g, "/").replace(/^\\.\\//, "").replace(/^\\/+/, "").toLowerCase();
+    if (ASSETS[clean]) return ASSETS[clean];
+    if (BASE_DIR) {
+      var joined = (BASE_DIR + "/" + clean).toLowerCase();
+      if (ASSETS[joined]) return ASSETS[joined];
+    }
+    var base = clean.split("/").pop();
+    if (base && ASSETS["__base__:" + base]) return ASSETS["__base__:" + base];
+    return null;
+  }
+  function patchNode(node){
+    if (!node || node.nodeType !== 1) return;
+    if (node.tagName === "IMG" || node.tagName === "SOURCE") {
+      var raw = node.getAttribute("src") || node.getAttribute("data-src");
+      var hit = lookupAsset(raw);
+      if (hit && node.getAttribute("src") !== hit) node.setAttribute("src", hit);
+    }
+    if (node.style && node.style.backgroundImage && node.style.backgroundImage.indexOf("url(") !== -1) {
+      node.style.backgroundImage = node.style.backgroundImage.replace(/url\\((['"]?)([^)'"]+)\\1\\)/gi, function(m, q, u){
+        var hit = lookupAsset(u);
+        return hit ? 'url("' + hit + '")' : m;
+      });
+    }
+    if (node.querySelectorAll) {
+      var imgs = node.querySelectorAll("img[src], img[data-src], source[src]");
+      for (var i = 0; i < imgs.length; i++) patchNode(imgs[i]);
+    }
+  }
+  if (typeof MutationObserver !== "undefined") {
+    var obs = new MutationObserver(function(mutations){
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.type === "attributes" && m.target) patchNode(m.target);
+        if (m.addedNodes) {
+          for (var j = 0; j < m.addedNodes.length; j++) patchNode(m.addedNodes[j]);
+        }
+      }
+    });
+    document.addEventListener("DOMContentLoaded", function(){
+      patchNode(document.body);
+      obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "data-src", "style"] });
+    });
+  }
 })();
 </script>`;
-}
-
-function resolveRelativePath(baseDir: string, rel: string): string {
-  const clean = rel.split("?")[0].split("#")[0];
-  const parts = (baseDir ? `${baseDir}/${clean}` : clean).split("/");
-  const out: string[] = [];
-  for (const part of parts) {
-    if (!part || part === ".") continue;
-    if (part === "..") out.pop();
-    else out.push(part);
-  }
-  return out.join("/");
 }
 
 export function ScormPlayer({
@@ -255,24 +332,96 @@ export function ScormPlayer({
       try {
         const files = await getScormFilesByPackage(pkg.id);
         if (!files.length) throw new Error("SCORM files not found in IndexedDB. Try re-uploading the package.");
-        const fileMap = new Map(files.map((f) => [f.path.toLowerCase(), f]));
+
+        const fileMap = new Map<string, StoredScormFile>();
+        const basenameMap = new Map<string, StoredScormFile>();
+        for (const f of files) {
+          const lower = f.path.toLowerCase();
+          fileMap.set(lower, f);
+          const base = lower.split("/").pop();
+          if (base && !basenameMap.has(base)) basenameMap.set(base, f);
+        }
+
         const entry =
           fileMap.get(pkg.launchPath.toLowerCase()) ||
           files.find((f) => /\.html?$/i.test(f.path));
         if (!entry) throw new Error(`SCORM launch file "${pkg.launchPath}" is missing.`);
 
+        const dataUrlCache = new Map<string, string>();
+        function fileToDataUrl(target: StoredScormFile): string {
+          const key = target.path.toLowerCase();
+          const cached = dataUrlCache.get(key);
+          if (cached) return cached;
+          let url: string;
+          if (/^text\/css/i.test(target.mimeType) || /\.css$/i.test(target.path)) {
+            const rawCss = new TextDecoder("utf-8").decode(target.data);
+            const cssDir = target.path.includes("/") ? target.path.slice(0, target.path.lastIndexOf("/")) : "";
+            const rewrittenCss = rewriteCssUrls(rawCss, cssDir, lookupDataUrl);
+            const encoded = new TextEncoder().encode(rewrittenCss);
+            url = `data:text/css;base64,${arrayBufferToBase64(encoded.buffer)}`;
+          } else {
+            url = `data:${target.mimeType};base64,${arrayBufferToBase64(target.data)}`;
+          }
+          dataUrlCache.set(key, url);
+          return url;
+        }
+
+        function lookupDataUrl(dir: string, rawPath: string): string | null {
+          const resolved = resolveRelativePath(dir, rawPath).toLowerCase();
+          const exact = fileMap.get(resolved);
+          if (exact) return fileToDataUrl(exact);
+          const base = resolved.split("/").pop();
+          if (base && basenameMap.has(base)) return fileToDataUrl(basenameMap.get(base)!);
+          return null;
+        }
+
         let html = new TextDecoder("utf-8").decode(entry.data);
         const baseDir = entry.path.includes("/") ? entry.path.slice(0, entry.path.lastIndexOf("/")) : "";
 
-        // Rewrite relative src/href references to inline data URLs so the sandboxed srcDoc works with zero external origin access
-        html = html.replace(/(src|href)=(["'])([^"']+)\2/gi, (full, attr, quote, val) => {
-          if (/^(https?:|data:|blob:|mailto:|#)/i.test(val)) return full;
-          const resolved = resolveRelativePath(baseDir, val).toLowerCase();
-          const target = fileMap.get(resolved);
-          if (!target) return full;
-          const b64 = arrayBufferToBase64(target.data);
-          return `${attr}=${quote}data:${target.mimeType};base64,${b64}${quote}`;
+        // 1. Rewrite inline <style> url(...) references
+        html = html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/gi, (_full, attrs, cssBody) => {
+          return `<style${attrs}>${rewriteCssUrls(cssBody, baseDir, lookupDataUrl)}</style>`;
         });
+
+        // 2. Rewrite inline style="...url(...)..." attributes
+        html = html.replace(/style=(["'])([^"']*url\([^)]*\)[^"']*)\1/gi, (_full, quote, styleVal) => {
+          return `style=${quote}${rewriteCssUrls(styleVal, baseDir, lookupDataUrl)}${quote}`;
+        });
+
+        // 3. Rewrite relative src, href, poster, data-src, xlink:href references (with %20 decoding + CSS rewriting)
+        html = html.replace(/(src|href|poster|data-src|xlink:href)=(["'])([^"']+)\2/gi, (full, attr, quote, val) => {
+          if (/^(https?:|data:|blob:|mailto:|#)/i.test(val)) return full;
+          const dataUrl = lookupDataUrl(baseDir, val);
+          return dataUrl ? `${attr}=${quote}${dataUrl}${quote}` : full;
+        });
+
+        // 4. Rewrite srcset="img1.png 1x, img2.png 2x"
+        html = html.replace(/srcset=(["'])([^"']+)\1/gi, (_full, quote, val) => {
+          const rewritten = String(val)
+            .split(",")
+            .map((part) => {
+              const tokens = part.trim().split(/\s+/);
+              if (!tokens[0] || /^(https?:|data:|blob:)/i.test(tokens[0])) return part.trim();
+              const dataUrl = lookupDataUrl(baseDir, tokens[0]);
+              return dataUrl ? [dataUrl, ...tokens.slice(1)].join(" ") : part.trim();
+            })
+            .join(", ");
+          return `srcset=${quote}${rewritten}${quote}`;
+        });
+
+        // 5. Build an image asset map for dynamically JS-loaded illustrations inside the sandboxed srcDoc
+        const imageAssetMap: Record<string, string> = {};
+        for (const f of files) {
+          if (/^image\//i.test(f.mimeType) || /\.(png|jpe?g|webp|gif|svg)$/i.test(f.path)) {
+            const lower = f.path.toLowerCase();
+            const dUrl = fileToDataUrl(f);
+            imageAssetMap[lower] = dUrl;
+            const base = lower.split("/").pop();
+            if (base && !imageAssetMap[`__base__:${base}`]) {
+              imageAssetMap[`__base__:${base}`] = dUrl;
+            }
+          }
+        }
 
         const initialCmi: Record<string, string> = {};
         if (existingAttempt?.data) {
@@ -287,7 +436,7 @@ export function ScormPlayer({
           initialCmi["cmi.learner_name"] = learner.name;
         }
 
-        const bridge = buildScormBridgeScript(token, initialCmi);
+        const bridge = buildScormBridgeScript(token, initialCmi, imageAssetMap, baseDir);
         if (/<head[^>]*>/i.test(html)) {
           html = html.replace(/<head[^>]*>/i, (match) => `${match}\n${bridge}`);
         } else {
