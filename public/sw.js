@@ -1,4 +1,4 @@
-const CACHE_NAME = "aurelia-training-v2";
+const CACHE_NAME = "cedar-training-v1";
 const PRECACHE_URLS = [
   "/",
   "/portal",

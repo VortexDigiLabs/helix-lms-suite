@@ -11,11 +11,11 @@ export const HELIX_URL = "/portal";
 export const PUBLIC_CREDIT = "Powered by Helix LMS Suite | Interactive Training by LD Content Solutions";
 
 export const hotel = {
-  name: "The Aurelia Boutique Hotel",
+  name: "The Cedar Boutique Hotel",
   phoneDisplay: "+27 (0)11 555 0142",
   phoneHref: "tel:+27115550142",
-  reservationsEmail: "reservations@theaurelia.co.za",
-  conciergeEmail: "hello@theaurelia.co.za",
+  reservationsEmail: "reservations@thecedar.co.za",
+  conciergeEmail: "hello@thecedar.co.za",
   address: {
     street: "18 Cedar Avenue",
     suburb: "Fourways",
@@ -101,7 +101,7 @@ export type Suite = {
 export const suites: Suite[] = [
   {
     id: "aurelia-suite",
-    name: "The Aurelia Suite",
+    name: "The Cedar Suite",
     tag: { label: "Exclusive suite", tone: "plum" },
     rate: 3200,
     size: "62 m²",
@@ -111,10 +111,10 @@ export const suites: Suite[] = [
     outlook: "Courtyard & sunset skyline",
     blurb: "Our signature suite: a deep balcony, a freestanding tub by the window, and room to be properly unhurried.",
     description:
-      "The Aurelia takes the corner of the house, so the Highveld light arrives early and stays late. There is a king bed dressed in stone-washed linen, a sitting room for two, and a deep balcony wide enough for breakfast. The bathroom is the quiet showpiece: a freestanding tub by the window, a rain shower, and warm floors for crisp Johannesburg winter mornings.",
+      "The Cedar takes the corner of the house, so the Highveld light arrives early and stays late. There is a king bed dressed in stone-washed linen, a sitting room for two, and a deep balcony wide enough for breakfast. The bathroom is the quiet showpiece: a freestanding tub by the window, a rain shower, and warm floors for crisp Johannesburg winter mornings.",
     image: images.suiteAurelia,
     imageAlt:
-      "The Aurelia Suite: a king bed dressed in white linen against a warm clay-plaster wall, with woven pendant lights and a round mirror.",
+      "The Cedar Suite: a king bed dressed in white linen against a warm clay-plaster wall, with woven pendant lights and a round mirror.",
     amenities: [
       "King-size bed with stone-washed linen",
       "Freestanding tub & rain shower",
@@ -195,7 +195,7 @@ export const testimonials: Testimonial[] = [
       "We came for three nights and stayed five. It is the small things: coffee at exactly the right moment, a warm welcome in the courtyard, and our bookmarks left right where we had put them.",
     name: "Lindiwe & Kabelo M.",
     origin: "Pretoria",
-    stay: "Stayed in The Aurelia Suite",
+    stay: "Stayed in The Cedar Suite",
   },
   {
     quote:
@@ -216,6 +216,6 @@ export const testimonials: Testimonial[] = [
       "Elegant without ever being stiff. We arrived as guests and left as regulars, already planning our return for the winter season when the fire in the lounge is at its best.",
     name: "Thandi & Sipho M.",
     origin: "Fourways, Johannesburg",
-    stay: "Stayed in The Aurelia Suite",
+    stay: "Stayed in The Cedar Suite",
   },
 ];

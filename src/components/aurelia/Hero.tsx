@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { images } from "@/lib/aurelia-content";
@@ -17,7 +17,7 @@ export function Hero({ onBook }: HeroProps) {
     >
       <img
         src={images.hero}
-        alt="The garden courtyard of The Aurelia at dusk: a curved stone path through lawn and bamboo beside the hotel's softly lit façade."
+        alt="The garden courtyard of The Cedar at dusk: a curved stone path through lawn and bamboo beside the hotel's softly lit façade."
         width={1800}
         height={1050}
         fetchPriority="high"

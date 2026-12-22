@@ -56,7 +56,7 @@ async function main() {
       console.log(`Segment ${name}: ${start.toFixed(3)}s -> ${end.toFixed(3)}s (raw ${(end - start).toFixed(3)}s, target ${targetDur.toFixed(1)}s)`);
     };
 
-    // s1 (target 3.0s): Aurelia Fourways homepage -> hover STAFF PORTAL (no white flash)
+    // s1 (target 3.0s): Cedar Fourways homepage -> hover STAFF PORTAL (no white flash)
     await page.goto(BASE, { waitUntil: "networkidle" });
     await page.locator('h1:has-text("Quiet Luxury")').first().waitFor({ state: "visible", timeout: 15000 });
     await page.waitForFunction(() => {
@@ -73,9 +73,9 @@ async function main() {
     await page.locator('a[href="/portal"]:visible').first().click();
     await page.waitForURL("**/portal**", { timeout: 15000 });
 
-    // s2a (target 2.8s): Helix LMS Suite Admin View -> The Aurelia tenant (zero loading skeleton)
+    // s2a (target 2.8s): Helix LMS Suite Admin View -> The Cedar tenant (zero loading skeleton)
     await page.goto(`${BASE}/portal?view=companies`, { waitUntil: "networkidle" });
-    await page.locator("text=The Aurelia Boutique Hotel").first().waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("text=The Cedar Boutique Hotel").first().waitFor({ state: "visible", timeout: 15000 });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(800);
     await recordSegment("s2a", 2.8, async () => {
@@ -84,8 +84,8 @@ async function main() {
 
     // s2b (target 4.2s): Helix LMS Suite Admin View -> 10 preloaded staff seats (zero loading skeleton)
     await page.goto(`${BASE}/portal?view=learners`, { waitUntil: "networkidle" });
-    await page.locator("main").getByText("Lerato Mokoena").locator("visible=true").first().waitFor({ state: "visible", timeout: 15000 }).catch(async () => {
-      await page.locator('text="Lerato Mokoena" >> visible=true').first().waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("main").getByText("Chloe Daniels").locator("visible=true").first().waitFor({ state: "visible", timeout: 15000 }).catch(async () => {
+      await page.locator('text="Chloe Daniels" >> visible=true').first().waitFor({ state: "visible", timeout: 15000 });
     });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(800);

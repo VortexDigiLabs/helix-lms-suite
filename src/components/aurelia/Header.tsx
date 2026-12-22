@@ -236,7 +236,7 @@ export function Header({ onBook }: HeaderProps) {
                       STAFF PORTAL
                     </span>
                     <span className="text-[12px] leading-snug text-ink/75">
-                      Helix LMS Suite: training for The Aurelia team
+                      Helix LMS Suite: training for The Cedar team
                     </span>
                   </span>
                 </span>

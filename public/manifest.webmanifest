@@ -1,7 +1,7 @@
 {
-  "name": "The Aurelia Staff Training",
-  "short_name": "Aurelia Training",
-  "description": "The Aurelia Boutique Hotel staff training companion: Core SOP pilot powered by Helix LMS Suite | Interactive Training by LD Content Solutions.",
+  "name": "The Cedar Staff Training",
+  "short_name": "Cedar Training",
+  "description": "The Cedar Boutique Hotel staff training companion: Core SOP pilot powered by Helix LMS Suite | Interactive Training by LD Content Solutions.",
   "id": "/",
   "start_url": "/portal?mode=learner",
   "scope": "/",

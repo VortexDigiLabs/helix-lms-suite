@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, Mail } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -259,7 +259,7 @@ export function BookingDrawer({ preferredSuiteId, onClose }: BookingDrawerProps)
       found.checkOut = "Departure needs to be at least one night after arrival.";
     } else if (!found.checkIn && nights > 21) {
       found.checkOut =
-        "For stays longer than 21 nights, please email reservations@theaurelia.co.za and we'll look after you personally.";
+        "For stays longer than 21 nights, please email reservations@thecedar.co.za and we'll look after you personally.";
     }
 
     if (form.adults < 1 || form.adults > 4 || form.children < 0 || form.children > 2) {
@@ -364,7 +364,7 @@ export function BookingDrawer({ preferredSuiteId, onClose }: BookingDrawerProps)
 
     const subject = `Booking request, ${selectedSuite.name}, ${formatStayDate(form.checkIn)} to ${formatStayDate(form.checkOut)}`;
     const body = [
-      "Hello Aurelia team,",
+      "Hello Cedar team,",
       "",
       "I would like to request the following stay:",
       "",
@@ -636,7 +636,7 @@ export function BookingDrawer({ preferredSuiteId, onClose }: BookingDrawerProps)
                   ) : null}
 
                   <a
-                    href={`mailto:${hotel.reservationsEmail}?subject=${encodeURIComponent("Booking enquiry, The Aurelia")}`}
+                    href={`mailto:${hotel.reservationsEmail}?subject=${encodeURIComponent("Booking enquiry, The Cedar")}`}
                     className={cn(btn.primary, "w-full sm:w-auto")}
                   >
                     Email reservations
@@ -706,7 +706,7 @@ export function BookingDrawer({ preferredSuiteId, onClose }: BookingDrawerProps)
                   name="lastName"
                   type="text"
                   autoComplete="family-name"
-                  placeholder="Mokoena"
+                  placeholder="Daniels"
                   value={form.lastName}
                   onChange={(event) => {
                     updateField("lastName", event.target.value);

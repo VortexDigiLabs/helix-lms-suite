@@ -125,7 +125,7 @@ export function createSeedWorkspace(workspaceName = "Helix LMS Master Workspace"
     name: AURELIA_BRAND.companyName,
     industry: AURELIA_BRAND.industry,
     website: AURELIA_BRAND.website,
-    contactName: "Lerato Mokoena (Pilot Seat Tracker: 10/10 seats · 60-day pilot active)",
+    contactName: "Chloe Daniels (Pilot Seat Tracker: 10/10 seats · 60-day pilot active)",
     email: AURELIA_BRAND.email,
     color: "mint",
     status: "active",
@@ -160,7 +160,7 @@ export function createSeedWorkspace(workspaceName = "Helix LMS Master Workspace"
   const aureliaCourse: Course = {
     id: AURELIA_BRAND.courseId,
     workspaceId,
-    title: "The Aurelia Hospitality Training Makeover",
+    title: "The Cedar Hospitality Training Makeover",
     description:
       "I Love Fourways 60-Day Training Pilot: custom 30s morning shift intro video, Mia brand avatar host, 5-Minute VIP Check-In interactive SOP with 3D showcase, and gamified Ready for Shift quiz.",
     category: "Onboarding",
@@ -204,7 +204,7 @@ export function createSeedWorkspace(workspaceName = "Helix LMS Master Workspace"
         id: AURELIA_LESSON_4_QUIZ.id,
         title: AURELIA_LESSON_4_QUIZ.title,
         duration: 5,
-        content: "Complete 3 scenario-based VIP Check-In questions to earn up to 300 XP and your Aurelia Ready for Shift seal.",
+        content: "Complete 3 scenario-based VIP Check-In questions to earn up to 300 XP and your Cedar Ready for Shift seal.",
         type: "text",
         mediaAssetId: null,
         scormPackageId: null,
@@ -247,8 +247,8 @@ export function createSeedWorkspace(workspaceName = "Helix LMS Master Workspace"
     {
       id: AURELIA_BRAND.trackId,
       workspaceId,
-      name: "The Aurelia 60-Day Training Pilot",
-      description: "10 preloaded staff seats for The Aurelia Boutique Hotel in Fourways, Johannesburg.",
+      name: "The Cedar 60-Day Training Pilot",
+      description: "10 preloaded staff seats for The Cedar Boutique Hotel in Fourways, Johannesburg.",
       color: "mint",
       courseIds: [aureliaCourse.id],
       createdAt: ago(2),
@@ -378,11 +378,11 @@ export function createSeedWorkspace(workspaceName = "Helix LMS Master Workspace"
   });
 
   const activities: Activity[] = [
-    { id: uid(), workspaceId, type: "company", title: "The Aurelia Boutique Hotel pilot activated", description: "10 staff seats allocated · 60-day pilot active", createdAt: ago(15 / 1440) },
-    { id: uid(), workspaceId, type: "completion", title: "Sipho Ndlovu earned Ready for Shift seal", description: "The Aurelia Hospitality Training Makeover · 300 XP", createdAt: ago(45 / 1440) },
-    { id: uid(), workspaceId, type: "completion", title: "Johan Venter completed all 4 shift lessons", description: "Food & Beverage · The Aurelia Boutique Hotel", createdAt: ago(2 / 24) },
+    { id: uid(), workspaceId, type: "company", title: "The Cedar Boutique Hotel pilot activated", description: "10 staff seats allocated · 60-day pilot active", createdAt: ago(15 / 1440) },
+    { id: uid(), workspaceId, type: "completion", title: "Marcus Grant earned Ready for Shift seal", description: "The Cedar Hospitality Training Makeover · 300 XP", createdAt: ago(45 / 1440) },
+    { id: uid(), workspaceId, type: "completion", title: "Daniel Meyer completed all 4 shift lessons", description: "Food & Beverage · The Cedar Boutique Hotel", createdAt: ago(2 / 24) },
     { id: uid(), workspaceId, type: "course", title: "Published 5-Minute VIP Check-In SOP", description: "Includes 3D Welcome Showcase & Quiz", createdAt: ago(4 / 24) },
-    { id: uid(), workspaceId, type: "learner", title: "10 Aurelia Fourways staff seats preloaded", description: "Front Desk, Housekeeping & Food & Beverage", createdAt: ago(1) },
+    { id: uid(), workspaceId, type: "learner", title: "10 Cedar Fourways staff seats preloaded", description: "Front Desk, Housekeeping & Food & Beverage", createdAt: ago(1) },
   ];
 
   return {

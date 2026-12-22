@@ -185,7 +185,7 @@ function Lesson1IntroVideo({
             />
             <img
               src={AURELIA_LESSON_1_VIDEO.posterUrl}
-              alt="The Aurelia Boutique Hotel courtyard morning shift"
+              alt="The Cedar Boutique Hotel courtyard morning shift"
               style={{
                 width: "100%",
                 height: "100%",
@@ -451,7 +451,7 @@ function Lesson2MiaAvatar({
               flexShrink: 0,
             }}
           >
-            <img src={AURELIA_BRAND.logoIconPath} alt="Mia Aurelia Host" style={{ width: 32, height: 32 }} />
+            <img src={AURELIA_BRAND.logoIconPath} alt="Mia Cedar Host" style={{ width: 32, height: 32 }} />
             <span
               style={{
                 position: "absolute",
@@ -787,7 +787,7 @@ function Aurelia3DShowcaseCard() {
         }}
       >
         <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <Sparkles size={14} /> 3D Showcase · Aurelia Brass Key-A &amp; Welcome Tray
+          <Sparkles size={14} /> 3D Showcase · Cedar Brass Key-A &amp; Welcome Tray
         </span>
         <button
           type="button"
@@ -1309,7 +1309,7 @@ function Lesson4GamifiedQuiz({
                 flexShrink: 0,
               }}
             >
-              <img src={AURELIA_BRAND.logoIconPath} alt="Aurelia Key-A Seal" style={{ width: 34, height: 34 }} />
+              <img src={AURELIA_BRAND.logoIconPath} alt="Cedar Key-A Seal" style={{ width: 34, height: 34 }} />
             </div>
             <div>
               <span
@@ -1324,7 +1324,7 @@ function Lesson4GamifiedQuiz({
                   color: C.sand,
                 }}
               >
-                <Award size={14} /> Aurelia Shift Seal Unlocked
+                <Award size={14} /> Cedar Shift Seal Unlocked
               </span>
               <h4 style={{ margin: "4px 0 2px", fontSize: 19, fontWeight: 800, color: C.canvas }}>
                 READY FOR SHIFT | Score: {allAnswered ? correctCount : 3}/3 | {allAnswered ? xp : 300} XP
@@ -1361,7 +1361,7 @@ function Lesson4GamifiedQuiz({
 }
 
 /* ------------------------------------------------------------------ */
-/*  Dispatcher for all 4 Aurelia Giveaway Lessons                     */
+/*  Dispatcher for all 4 Cedar Giveaway Lessons                     */
 /* ------------------------------------------------------------------ */
 export function AureliaInteractiveLesson({
   lessonId,

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -53,14 +54,14 @@ const SOP = [
     title: "Warm Arrival",
     time: "0-1 min",
     desc: "Eye contact, genuine smile, and use the guest surname within 10 seconds. Put warmth before paperwork: make them feel expected, not processed.",
-    tip: "Good morning, Mrs Naidoo. We have been expecting you. Welcome to The Aurelia.",
+    tip: "Good morning, Mrs Naidoo. We have been expecting you. Welcome to The Cedar.",
   },
   {
     n: 2,
     title: "Seamless Verification",
     time: "1-3 min",
     desc: "Confirm the digital pre-check-in, ID and payment quietly while offering a welcome drink. Narrate each step so there are no surprises.",
-    tip: "Offer sparkling water, rooibos iced tea or coffee while details are confirmed.",
+    tip: "Offer sparkling water, chilled iced tea or coffee while details are confirmed.",
   },
   {
     n: 3,
@@ -107,7 +108,7 @@ const QUESTIONS = [
   },
   {
     q: 'Why do we teach the "why" behind each step instead of handing out printed checklists?',
-    sub: "The Aurelia way · Beyond the checklist",
+    sub: "The Cedar way · Beyond the checklist",
     options: [
       "When staff understand the purpose, they adapt with genuine warmth instead of sounding robotic",
       "Printed checklists are simply harder to keep updated",
@@ -127,7 +128,7 @@ function KeyEmblem({ size = 38, stroke = "#A53327" }: { size?: number; stroke?: 
       height={size * 1.25}
       viewBox="0 0 64 80"
       fill="none"
-      aria-label="Aurelia key emblem"
+      aria-label="The Cedar key emblem"
     >
       <g
         stroke={stroke}
@@ -138,8 +139,8 @@ function KeyEmblem({ size = 38, stroke = "#A53327" }: { size?: number; stroke?: 
         <circle cx="20" cy="20" r="9" />
         <circle cx="44" cy="20" r="9" />
         <circle cx="32" cy="11" r="9" />
-        <path d="M32 12 L43 32 H21 Z" fill={stroke} fillOpacity=".12" />
-        <path d="M26.5 25.5 H37.5" />
+        <path d="M32 14 L40 23 L32 32 L24 23 Z" fill={stroke} fillOpacity=".14" />
+        <circle cx="32" cy="23" r="2.4" fill={stroke} stroke="none" />
         <path d="M32 32 V66" />
         <path d="M32 53 H44 V59 H38 V65 H44" />
       </g>
@@ -453,7 +454,7 @@ export function AureliaMobilePortal({
   const videoRatio = s.videoTime / Math.max(morningDuration, 1);
   const caption =
     videoRatio < 0.25
-      ? `Good morning, ${activeSeat.firstName}. Welcome to The Aurelia.`
+      ? `Good morning, ${activeSeat.firstName}. Welcome to The Cedar.`
       : videoRatio < 0.55
         ? "The first 90 seconds set the tone for the entire stay."
         : videoRatio < 0.80
@@ -540,10 +541,10 @@ export function AureliaMobilePortal({
       />
 
       {/* Desktop Left Panel */}
-      <div className="hidden lg:block absolute left-10 top-1/2 -translate-y-1/2 text-[#FAF6F0] max-w-[270px] z-10">
+      <div className="hidden lg:block absolute left-10 top-1/2 -translate-y-1/2 text-[#FAF6F0] max-w-[290px] z-10">
         <KeyEmblem size={56} stroke="#FA9749" />
         <p className="font-display text-5xl leading-[0.95] mt-4">
-          The Aurelia
+          The Cedar
           <br />
           <span className="text-xl tracking-[0.26em]">BOUTIQUE HOTEL</span>
         </p>
@@ -554,13 +555,21 @@ export function AureliaMobilePortal({
           <span className="border border-white/25 rounded-full px-3 py-1">Helix LMS Suite</span>
           <span className="border border-white/25 rounded-full px-3 py-1">LD Content Solutions</span>
         </div>
-        <button
-          type="button"
-          onClick={onExitLearnerView}
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FAF6F0] text-[#231F20] px-4 py-2.5 text-xs font-bold shadow-lg hover:bg-[#E6CCAE] transition"
-        >
-          <LogOut size={14} /> Exit Learner View
-        </button>
+        <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full bg-[#A53327] text-white px-4 py-2.5 text-xs font-bold shadow-lg hover:bg-[#8E2A20] transition"
+          >
+            <Home size={14} /> Hotel Website
+          </Link>
+          <button
+            type="button"
+            onClick={onExitLearnerView}
+            className="inline-flex items-center gap-2 rounded-full bg-[#FAF6F0] text-[#231F20] px-4 py-2.5 text-xs font-bold shadow-lg hover:bg-[#E6CCAE] transition"
+          >
+            <LogOut size={14} /> Exit Learner View
+          </button>
+        </div>
       </div>
 
       {/* Desktop Right Panel */}
@@ -584,35 +593,44 @@ export function AureliaMobilePortal({
         <div className="hidden sm:block absolute top-2 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-50" />
 
         {/* TOP BAR */}
-        <header className="shrink-0 bg-[#FAF6F0]/95 backdrop-blur border-b border-[#E6CCAE] px-4 pt-3 sm:pt-8 pb-3 z-40">
+        <header className="shrink-0 bg-[#FAF6F0]/95 backdrop-blur border-b border-[#E6CCAE] px-3.5 pt-3 sm:pt-8 pb-3 z-40">
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-white border border-[#E6CCAE] grid place-items-center shadow-sm shrink-0">
-                <KeyEmblem size={18} />
+            <Link
+              href="/"
+              title="Back to The Cedar Boutique Hotel website"
+              className="flex items-center gap-2 min-w-0 hover:opacity-85 transition"
+            >
+              <div className="w-8 h-8 rounded-full bg-white border border-[#E6CCAE] grid place-items-center shadow-sm shrink-0">
+                <KeyEmblem size={16} />
               </div>
               <div className="leading-none min-w-0">
-                <p className="font-display font-bold text-[18px] tracking-wide truncate">
-                  THE AURELIA
+                <p className="font-display font-bold text-[17px] tracking-wide truncate text-[#231F20]">
+                  THE CEDAR
                 </p>
-                <p className="text-[8px] tracking-[0.24em] font-bold text-[#719B87] mt-0.5">
+                <p className="text-[7.5px] tracking-[0.2em] font-bold text-[#719B87] mt-0.5 truncate">
                   FOURWAYS · STAFF APP
                 </p>
               </div>
-            </div>
+            </Link>
 
-            <div className="ml-auto flex items-center gap-1.5 shrink-0">
+            <div className="ml-auto flex items-center gap-1 shrink-0">
+              <Link
+                href="/"
+                className="text-[9.5px] font-bold bg-white border border-[#E6CCAE] text-[#231F20] rounded-full px-2 py-1.5 inline-flex items-center gap-1 whitespace-nowrap hover:border-[#A53327] transition"
+                aria-label="Go to The Cedar Boutique Hotel website"
+              >
+                <Home size={10} /> Hotel
+              </Link>
               <button
                 type="button"
                 onClick={onExitLearnerView}
-                className="text-[10px] font-bold bg-[#231F20] text-[#FAF6F0] rounded-full px-2.5 py-1.5 inline-flex items-center gap-1 whitespace-nowrap"
+                className="text-[9.5px] font-bold bg-[#231F20] text-[#FAF6F0] rounded-full px-2 py-1.5 inline-flex items-center gap-1 whitespace-nowrap"
                 aria-label="Exit Learner View"
               >
-                <LogOut size={11} /> Admin
+                <LogOut size={10} /> Admin
               </button>
-              <span className="text-[9px] font-extrabold bg-[#719B87] text-white rounded-full px-2 py-1 leading-tight text-center">
+              <span className="text-[8.5px] font-extrabold bg-[#719B87] text-white rounded-full px-1.5 py-1 leading-none text-center">
                 HELIX
-                <br />
-                <span className="font-medium">LMS</span>
               </span>
             </div>
           </div>
@@ -838,7 +856,7 @@ export function AureliaMobilePortal({
                       {
                         key: "housekeeping" as const,
                         t: "Housekeeping Turnaround Standards",
-                        d: "Room-ready in 22 minutes, the Aurelia way",
+                        d: "Room-ready in 22 minutes, the Cedar way",
                         icon: <BedDouble size={18} />,
                         c: "#B2C3A1",
                       },
@@ -900,7 +918,7 @@ export function AureliaMobilePortal({
                       }}
                       className="w-full mt-4 border-2 border-dashed border-[#719B87] text-[#2F5D4A] font-bold text-xs rounded-xl py-3 inline-flex justify-center gap-2"
                     >
-                      <Download size={14} /> Install Aurelia Training on this device
+                      <Download size={14} /> Install Cedar Training on this device
                     </button>
                   )}
 
@@ -1055,7 +1073,7 @@ export function AureliaMobilePortal({
                             Why first impressions in the first <b>90 seconds</b> drive repeat bookings.
                           </p>
                           <p className="text-[12px] text-black/65 leading-relaxed mt-1">
-                            Guests decide how they feel about The Aurelia before they reach the lift. A warm, unhurried welcome turns a transaction into trust, and trust is what brings them back.
+                            Guests decide how they feel about The Cedar before they reach the lift. A warm, unhurried welcome turns a transaction into trust, and trust is what brings them back.
                           </p>
                           {s.videoDone && (
                             <p className="mt-3 text-[11px] font-bold text-[#2F5D4A] bg-[#B2C3A1]/50 rounded-lg px-3 py-2 inline-flex gap-1.5 items-center">
@@ -1100,7 +1118,7 @@ export function AureliaMobilePortal({
                             </span>
                           </div>
                           <h3 className="font-display text-[24px] font-bold leading-tight mt-3">
-                            Meet Mia: Your Aurelia
+                            Meet Mia: Your Cedar
                             <br />
                             Training Host
                           </h3>
@@ -1145,7 +1163,7 @@ export function AureliaMobilePortal({
                             READ MIA&apos;S TRANSCRIPT
                           </p>
                           <p className="text-[13px] leading-[1.7] mt-2 text-black/80">
-                            &ldquo;Sawubona and welcome to The Aurelia Staff Training portal. I am Mia, your dedicated training host. Instead of a 40-page binder sitting under reception, we turned our core service habits into quick, interactive shifts you can complete on your phone in under 10 minutes. Great hospitality is never robotic: when you understand the <b>why</b> behind each step, you stay confident, warm, and ready for every guest.&rdquo;
+                            &ldquo;Hello and welcome to The Cedar Staff Training portal. I am Mia, your dedicated training host. Instead of a 40-page binder sitting under reception, we turned our core service habits into quick, interactive shifts you can complete on your phone in under 10 minutes. Great hospitality is never robotic: when you understand the <b>why</b> behind each step, you stay confident, warm, and ready for every guest.&rdquo;
                           </p>
                         </div>
                       </div>
@@ -1258,7 +1276,7 @@ export function AureliaMobilePortal({
                                 </span>
                               </div>
                               <p className="font-display text-[26px] font-bold mt-4 leading-none">
-                                THE AURELIA
+                                THE CEDAR
                               </p>
                               <p className="text-[9px] tracking-[0.26em] mt-1 text-white/75">
                                 FOURWAYS · SUITE KEYCARD
@@ -1491,7 +1509,7 @@ export function AureliaMobilePortal({
                               {selected === QUESTIONS[qIdx].correct ? (
                                 <p className="font-bold text-[13px] inline-flex gap-2">
                                   <CheckCircle2 className="text-[#2F5D4A] shrink-0" size={17} />
-                                  Correct: +100 XP. Exactly the Aurelia way.
+                                  Correct: +100 XP. Exactly the Cedar way.
                                 </p>
                               ) : (
                                 <>
@@ -1533,7 +1551,7 @@ export function AureliaMobilePortal({
                               <KeyEmblem size={30} stroke="#FA9749" />
                             </div>
                             <p className="text-[8px] tracking-[0.24em] font-bold mt-1">
-                              THE AURELIA
+                              THE CEDAR
                             </p>
                             <p className="font-display font-bold text-[13px] leading-none mt-1">
                               READY FOR SHIFT
@@ -1699,7 +1717,7 @@ export function AureliaMobilePortal({
                         {
                           step: "02",
                           title: "5-16 min: Refresh & Reset",
-                          body: "Sanitise bath fittings, dress bed with crisp cotton, and restock rooibos & coffee tray.",
+                          body: "Sanitise bath fittings, dress bed with crisp cotton, and restock herbal tea & coffee tray.",
                         },
                         {
                           step: "03",

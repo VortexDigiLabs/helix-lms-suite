@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { Clock, Coffee, Wine } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hotel, images } from "@/lib/aurelia-content";
@@ -17,7 +17,7 @@ const eveningDetails = [
   "Small bites and cocktails at the bar until late",
 ];
 
-const reserveHref = `mailto:${hotel.reservationsEmail}?subject=${encodeURIComponent("Table reservation, The Aurelia")}`;
+const reserveHref = `mailto:${hotel.reservationsEmail}?subject=${encodeURIComponent("Table reservation, The Cedar")}`;
 
 export function Dining() {
   return (
@@ -124,7 +124,7 @@ export function Dining() {
             <figure className="order-1 lg:order-2 lg:col-span-7">
               <img
                 src={images.diningEvening}
-                alt="The Aurelia bar in the evening: a vase of roses, shelves of bottles and low golden light."
+                alt="The Cedar bar in the evening: a vase of roses, shelves of bottles and low golden light."
                 width={1300}
                 height={975}
                 loading="lazy"
@@ -148,7 +148,7 @@ export function Dining() {
               <p className="mt-5 text-[15.5px] leading-[1.8] text-cream">
                 Dinner is five plates built around what the Cape is doing that week: line fish,
                 fire-roasted vegetables, Karoo lamb, and a pudding worth saving room for. Then the
-                lights drop and the bar takes over, a rooibos old fashioned, a very cold martini, or
+                lights drop and the bar takes over, a herbal iced tea old fashioned, a very cold martini, or
                 whatever our barman thinks you deserve.
               </p>
 

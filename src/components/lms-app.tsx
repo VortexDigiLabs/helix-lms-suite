@@ -16,6 +16,7 @@ import {
   CloudCheck,
   Command,
   Eye,
+  Globe,
   GraduationCap,
   Heart,
   LayoutDashboard,
@@ -772,7 +773,7 @@ export default function LmsApp({
         <div className="sidebar-bottom">
           <div className="forever-card">
             <span className="forever-spark"><Sparkles size={20} strokeWidth={1.4} /></span>
-            <h3>The Aurelia Pilot<br />10 / 10 Seats Active</h3>
+            <h3>The Cedar Pilot<br />10 / 10 Seats Active</h3>
             <p>{AURELIA_BRAND.publicCredit}</p>
             <Link
               href="/"
@@ -807,6 +808,13 @@ export default function LmsApp({
             </div>
           </div>
           <div className="topbar-actions">
+            <Link
+              href="/"
+              className="button secondary small-button"
+              style={{ textDecoration: "none" }}
+            >
+              <Globe size={14} />Hotel Website
+            </Link>
             {data.learners.length > 0 && (
               <button
                 type="button"

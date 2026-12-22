@@ -5,10 +5,10 @@ import "./ld-theme.css";
 import "./aurelia.css";
 
 export const metadata: Metadata = {
-  title: "The Aurelia Boutique Hotel | Fourways, Johannesburg & Helix LMS Staff Portal",
+  title: "The Cedar Boutique Hotel | Fourways, Johannesburg & Helix LMS Staff Portal",
   description:
-    "The Aurelia Boutique Hotel in Fourways, Johannesburg, integrated with its white-labelled staff training portal. Powered by Helix LMS Suite | Interactive Training by LD Content Solutions.",
-  applicationName: "The Aurelia Staff Training",
+    "The Cedar Boutique Hotel in Fourways, Johannesburg, integrated with its white-labelled staff training portal. Powered by Helix LMS Suite | Interactive Training by LD Content Solutions.",
+  applicationName: "The Cedar Staff Training",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/aurelia-key-icon.svg", apple: "/aurelia-key-icon.svg" },
 };

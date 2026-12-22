@@ -48,7 +48,7 @@ export function Footer() {
 
       <div className="mx-auto max-w-[1320px] px-5 pb-8 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
         <h2 id="footer-title" className="sr-only">
-          The Aurelia Boutique Hotel: contact, newsletter and staff links
+          The Cedar Boutique Hotel: contact, newsletter and staff links
         </h2>
 
         <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
@@ -176,7 +176,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-cream/25 pt-6 text-[12px] leading-relaxed text-cream md:flex-row md:items-center md:justify-between md:gap-8">
-          <p>© 2026 The Aurelia Boutique Hotel · Fourways, Johannesburg</p>
+          <p>© 2026 The Cedar Boutique Hotel · Fourways, Johannesburg</p>
           <p className="text-cream/90">{PUBLIC_CREDIT}</p>
           <Link
             href={HELIX_URL}

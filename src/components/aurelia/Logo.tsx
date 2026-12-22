@@ -20,7 +20,7 @@ export function Logo({ className }: { className?: string }) {
       </span>
       <span className="flex flex-col leading-none">
         <span className="font-serif text-[21px] font-semibold leading-none tracking-[0.16em] sm:text-[24px]">
-          AURELIA
+          CEDAR
         </span>
         <span className="mt-1.5 hidden text-[8px] font-medium uppercase leading-none tracking-[0.26em] opacity-80 min-[380px]:block sm:text-[9px]">
           Boutique Hotel · Fourways
