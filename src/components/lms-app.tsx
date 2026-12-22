@@ -813,7 +813,9 @@ export default function LmsApp({
               className="button secondary small-button"
               style={{ textDecoration: "none" }}
             >
-              <Globe size={14} />Hotel Website
+              <Globe size={14} />
+              <span className="topbar-label-full">Hotel Website</span>
+              <span className="topbar-label-short">Hotel</span>
             </Link>
             {data.learners.length > 0 && (
               <button
@@ -821,7 +823,9 @@ export default function LmsApp({
                 className="button primary small-button"
                 onClick={() => enterLearnerView(AURELIA_STAFF_SEATS[0].id)}
               >
-                <Eye size={14} />Switch to Learner View
+                <Eye size={14} />
+                <span className="topbar-label-full">Switch to Learner View</span>
+                <span className="topbar-label-short">Learner View</span>
               </button>
             )}
             {data.learners.length > 0 && (

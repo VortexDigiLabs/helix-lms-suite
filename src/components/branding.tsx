@@ -95,7 +95,7 @@ export function CompanyMark({
       </span>
     );
   }
-  if (company.name.toLowerCase().includes("aurelia")) {
+  if (company.name.toLowerCase().includes("cedar") || company.name.toLowerCase().includes("aurelia")) {
     return (
       <span className={cls} style={{ background: "#FAF6F0", border: "1px solid rgba(35,31,32,0.14)", padding: 4 }}>
         <img src="/aurelia-key-icon.svg" alt="The Cedar Boutique Hotel logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />

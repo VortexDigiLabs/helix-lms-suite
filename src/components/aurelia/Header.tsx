@@ -83,7 +83,7 @@ export function Header({ onBook }: HeaderProps) {
             : cn("bg-transparent text-cream", headerIsLight && "on-dark"),
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[86px] lg:px-12">
+        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-8 lg:h-[86px] lg:px-12">
           <a href="#top" className="shrink-0 rounded-sm">
             <Logo />
           </a>
@@ -127,11 +127,11 @@ export function Header({ onBook }: HeaderProps) {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <Link
               href={HELIX_URL}
               className={cn(
-                "inline-flex min-h-[38px] items-center gap-1 rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.14em] transition lg:hidden",
+                "inline-flex min-h-[36px] items-center gap-1 rounded-full border px-2.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] whitespace-nowrap transition lg:hidden",
                 scrolled
                   ? "border-eucalyptus/45 bg-eucalyptus/15 text-ink"
                   : "border-cream/40 bg-cream/12 text-cream",
@@ -145,22 +145,24 @@ export function Header({ onBook }: HeaderProps) {
               onClick={onBook}
               aria-label="Book a stay"
               aria-haspopup="dialog"
-              className={cn(btn.primary, "h-11 min-h-0 w-11 px-0 py-0 sm:hidden")}
+              className={cn(btn.primary, "h-9 min-h-0 w-9 px-0 py-0 sm:hidden")}
             >
-              <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
+              <CalendarDays className="h-[16px] w-[16px]" aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              onClick={onBook}
-              aria-haspopup="dialog"
-              className={cn(
-                btn.primary,
-                "hidden min-h-[44px] px-5 py-3 text-[11px] sm:inline-flex lg:min-h-[48px] lg:px-6 lg:text-[12px]",
-              )}
-            >
-              Book a Stay
-            </button>
+            <span className="hidden sm:inline-flex">
+              <button
+                type="button"
+                onClick={onBook}
+                aria-haspopup="dialog"
+                className={cn(
+                  btn.primary,
+                  "min-h-[44px] px-5 py-3 text-[11px] lg:min-h-[48px] lg:px-6 lg:text-[12px]",
+                )}
+              >
+                Book a Stay
+              </button>
+            </span>
 
             <button
               type="button"
@@ -168,7 +170,7 @@ export function Header({ onBook }: HeaderProps) {
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/25 transition duration-300 hover:bg-current/10 lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-current/25 transition duration-300 hover:bg-current/10 sm:h-11 sm:w-11 lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
