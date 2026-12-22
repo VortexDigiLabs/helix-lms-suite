@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -70,7 +71,9 @@ import { BrandingDialog } from "./branding";
 import { CsvImportModal } from "./csv-import";
 import { CertificateModal } from "./certificate";
 import { LearnerPortal } from "./learner-portal";
+import { AureliaMobilePortal } from "./aurelia-mobile-portal";
 import { Icon3D, type Icon3DName } from "./icons-3d";
+import { AURELIA_BRAND, AURELIA_STAFF_SEATS } from "@/lib/aurelia-demo-data";
 
 type EditableResource = "companies" | "learners" | "courses" | "tracks";
 type Dialog =
@@ -98,10 +101,18 @@ const navigation: { id: View; label: string; icon: LucideIcon; icon3d: Icon3DNam
   { id: "backup", label: "Backup", icon: HardDriveDownload, icon3d: "backup" },
 ];
 
-export default function LmsApp({ initialView = "dashboard" }: { initialView?: View }) {
+export default function LmsApp({
+  initialView = "dashboard",
+  initialLearnerMode = false,
+}: {
+  initialView?: View;
+  initialLearnerMode?: boolean;
+}) {
   const [data, setData] = useState<WorkspaceData | null>(null);
   const [view, setView] = useState<View>(initialView);
-  const [previewLearnerId, setPreviewLearnerId] = useState<string | null>(null);
+  const [previewLearnerId, setPreviewLearnerId] = useState<string | null>(
+    initialLearnerMode ? AURELIA_STAFF_SEATS[0].id : null
+  );
   const [dialog, setDialog] = useState<Dialog>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [popover, setPopover] = useState<string | null>(null);
@@ -630,6 +641,37 @@ export default function LmsApp({ initialView = "dashboard" }: { initialView?: Vi
   const activePreviewLearner = previewLearnerId ? data.learners.find((l) => l.id === previewLearnerId) || null : null;
   if (activePreviewLearner) {
     const company = data.companies.find((c) => c.id === activePreviewLearner.companyId) || null;
+    if (company?.id === AURELIA_BRAND.companyId) {
+      return (
+        <>
+          <AureliaMobilePortal
+            learner={activePreviewLearner}
+            learners={data.learners.filter((l) => l.companyId === AURELIA_BRAND.companyId)}
+            enrollments={data.enrollments.filter((e) => e.courseId === AURELIA_BRAND.courseId)}
+            onSelectLearner={(id) => setPreviewLearnerId(id)}
+            onSyncLesson={(learnerId, lessonId, completed) => {
+              setData((curr) => {
+                if (!curr) return curr;
+                const enr = curr.enrollments.find(
+                  (e) => e.learnerId === learnerId && e.courseId === AURELIA_BRAND.courseId
+                );
+                if (!enr) return curr;
+                if (enr.completedLessonIds.includes(lessonId) === completed) return curr;
+                return toggleLessonCompletion(curr, enr.id, lessonId, completed).next;
+              });
+            }}
+            onExitLearnerView={() => setPreviewLearnerId(null)}
+          />
+          {toast && (
+            <div key={toast.key} className={`toast ${toast.error ? "error-toast" : ""}`} role="status" aria-live="polite">
+              {toast.error ? <CircleHelp size={19} /> : <span className="toast-check"><Check size={14} /></span>}
+              <span>{toast.message}</span>
+              <button onClick={() => setToast(null)} aria-label="Dismiss notification"><X size={15} /></button>
+            </div>
+          )}
+        </>
+      );
+    }
     return (
       <>
         <LearnerPortal
@@ -730,9 +772,15 @@ export default function LmsApp({ initialView = "dashboard" }: { initialView?: Vi
         <div className="sidebar-bottom">
           <div className="forever-card">
             <span className="forever-spark"><Sparkles size={20} strokeWidth={1.4} /></span>
-            <h3>White-label ready.<br />Zero-cost stack.</h3>
-            <p>Multi-tenant branding, SCORM & certificates in your browser.</p>
-            <span className="forever-label"><span />IndexedDB + LocalStorage</span>
+            <h3>The Aurelia Pilot<br />10 / 10 Seats Active</h3>
+            <p>{AURELIA_BRAND.publicCredit}</p>
+            <Link
+              href="/"
+              className="forever-label"
+              style={{ textDecoration: "none", cursor: "pointer" }}
+            >
+              <span />Back to Hotel Site
+            </Link>
           </div>
           <button className="help-button" onClick={() => open({ type: "help" })}>
             <CircleHelp size={18} strokeWidth={1.6} /><span>Help & guide</span><ArrowUpRight size={14} />
@@ -760,16 +808,25 @@ export default function LmsApp({ initialView = "dashboard" }: { initialView?: Vi
           </div>
           <div className="topbar-actions">
             {data.learners.length > 0 && (
+              <button
+                type="button"
+                className="button primary small-button"
+                onClick={() => enterLearnerView(AURELIA_STAFF_SEATS[0].id)}
+              >
+                <Eye size={14} />Switch to Learner View
+              </button>
+            )}
+            {data.learners.length > 0 && (
               <div className="select-button learner-view-switcher">
                 <Eye size={14} />
                 <select
-                  aria-label="Switch to Learner View"
+                  aria-label="Preview another learner"
                   value=""
                   onChange={(e) => {
                     if (e.target.value) enterLearnerView(e.target.value);
                   }}
                 >
-                  <option value="">Switch to Learner View...</option>
+                  <option value="">Pick another learner...</option>
                   {data.companies.map((comp) => {
                     const compLearners = data.learners.filter((l) => l.companyId === comp.id);
                     if (!compLearners.length) return null;

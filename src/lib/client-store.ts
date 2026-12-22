@@ -28,7 +28,7 @@ import {
   type StoredScormFile,
 } from "./idb";
 
-const STORAGE_KEY = "lms_workspace_state_v1";
+const STORAGE_KEY = "lms_workspace_state_v2_aurelia";
 
 function uid() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();

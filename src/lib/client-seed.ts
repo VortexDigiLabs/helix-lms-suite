@@ -1,5 +1,13 @@
 import type { Activity, Company, Course, Enrollment, Learner, LearningTrack, WorkspaceData } from "./types";
 import { getSeededCourseCover } from "./cloudinary";
+import {
+  AURELIA_BRAND,
+  AURELIA_LESSON_1_VIDEO,
+  AURELIA_LESSON_2_MIA,
+  AURELIA_LESSON_3_SOP,
+  AURELIA_LESSON_4_QUIZ,
+  AURELIA_STAFF_SEATS,
+} from "./aurelia-demo-data";
 
 export const DEMO_WORKSPACE_ID = "a1f00000-0000-4000-8000-000000000001";
 
@@ -108,61 +116,150 @@ function lessonContent(title: string, category: string) {
   );
 }
 
-export function createSeedWorkspace(workspaceName = "Agency Master Workspace"): WorkspaceData {
+export function createSeedWorkspace(workspaceName = "Helix LMS Master Workspace"): WorkspaceData {
   const workspaceId = DEMO_WORKSPACE_ID;
 
-  const companies: Company[] = companyInfo.map(([name, industry, website], i) => {
-    const [brandPrimary, brandAccent] = brandSchemes[i % brandSchemes.length];
-    return {
+  const aureliaCompany: Company = {
+    id: AURELIA_BRAND.companyId,
+    workspaceId,
+    name: AURELIA_BRAND.companyName,
+    industry: AURELIA_BRAND.industry,
+    website: AURELIA_BRAND.website,
+    contactName: "Lerato Mokoena (Pilot Seat Tracker: 10/10 seats · 60-day pilot active)",
+    email: AURELIA_BRAND.email,
+    color: "mint",
+    status: "active",
+    brandPrimary: AURELIA_BRAND.colors.eucalyptus,
+    brandAccent: AURELIA_BRAND.colors.sand,
+    logoAssetId: null,
+    createdAt: ago(2),
+  };
+
+  const companies: Company[] = [
+    aureliaCompany,
+    ...companyInfo.map(([name, industry, website], i) => {
+      const [brandPrimary, brandAccent] = brandSchemes[i % brandSchemes.length];
+      return {
+        id: uid(),
+        workspaceId,
+        name,
+        industry,
+        website: `https://${website}`,
+        contactName: names[i * 4],
+        email: `hello@${website}`,
+        color: palettes[i % palettes.length],
+        status: "active",
+        brandPrimary,
+        brandAccent,
+        logoAssetId: null,
+        createdAt: ago(i < 2 ? 5 + i * 4 : 40 + i * 3),
+      };
+    }),
+  ];
+
+  const aureliaCourse: Course = {
+    id: AURELIA_BRAND.courseId,
+    workspaceId,
+    title: "The Aurelia Hospitality Training Makeover",
+    description:
+      "I Love Fourways 60-Day Training Pilot: custom 30s morning shift intro video, Mia brand avatar host, 5-Minute VIP Check-In interactive SOP with 3D showcase, and gamified Ready for Shift quiz.",
+    category: "Onboarding",
+    status: "published",
+    duration: 15,
+    color: "mint",
+    coverImageUrl: "/aurelia/images/hero.jpg",
+    coverAssetId: null,
+    lessons: [
+      {
+        id: AURELIA_LESSON_1_VIDEO.id,
+        title: AURELIA_LESSON_1_VIDEO.title,
+        duration: 1,
+        content: AURELIA_LESSON_1_VIDEO.summary,
+        type: "video",
+        mediaAssetId: null,
+        scormPackageId: null,
+        externalUrl: "",
+      },
+      {
+        id: AURELIA_LESSON_2_MIA.id,
+        title: AURELIA_LESSON_2_MIA.title,
+        duration: 2,
+        content: AURELIA_LESSON_2_MIA.transcript.join("\n\n"),
+        type: "presentation",
+        mediaAssetId: null,
+        scormPackageId: null,
+        externalUrl: "",
+      },
+      {
+        id: AURELIA_LESSON_3_SOP.id,
+        title: AURELIA_LESSON_3_SOP.title,
+        duration: 7,
+        content: AURELIA_LESSON_3_SOP.subtitle,
+        type: "scorm",
+        mediaAssetId: null,
+        scormPackageId: null,
+        externalUrl: "",
+      },
+      {
+        id: AURELIA_LESSON_4_QUIZ.id,
+        title: AURELIA_LESSON_4_QUIZ.title,
+        duration: 5,
+        content: "Complete 3 scenario-based VIP Check-In questions to earn up to 300 XP and your Aurelia Ready for Shift seal.",
+        type: "text",
+        mediaAssetId: null,
+        scormPackageId: null,
+        externalUrl: "",
+      },
+    ],
+    createdAt: ago(2),
+    updatedAt: ago(0),
+  };
+
+  const courses: Course[] = [
+    aureliaCourse,
+    ...courseInfo.map((course, i) => ({
       id: uid(),
       workspaceId,
-      name,
-      industry,
-      website: `https://${website}`,
-      contactName: names[i * 4],
-      email: `hello@${website}`,
-      color: palettes[i % palettes.length],
-      status: "active",
-      brandPrimary,
-      brandAccent,
-      logoAssetId: null,
-      createdAt: ago(i < 2 ? 5 + i * 4 : 40 + i * 3),
-    };
-  });
-
-  const courses: Course[] = courseInfo.map((course, i) => ({
-    id: uid(),
-    workspaceId,
-    title: course.title,
-    description: course.description,
-    category: course.category,
-    status: i < 5 ? "published" : "draft",
-    duration: course.duration,
-    color: course.color,
-    coverImageUrl: getSeededCourseCover(course.title),
-    coverAssetId: null,
-    lessons: course.lessons.map((title) => ({
-      id: uid(),
-      title,
-      duration: Math.round(course.duration / course.lessons.length),
-      content: lessonContent(title, course.category),
-      type: "text",
-      mediaAssetId: null,
-      scormPackageId: null,
-      externalUrl: "",
+      title: course.title,
+      description: course.description,
+      category: course.category,
+      status: i < 5 ? "published" : "draft",
+      duration: course.duration,
+      color: course.color,
+      coverImageUrl: getSeededCourseCover(course.title),
+      coverAssetId: null,
+      lessons: course.lessons.map((title) => ({
+        id: uid(),
+        title,
+        duration: Math.round(course.duration / course.lessons.length),
+        content: lessonContent(title, course.category),
+        type: "text" as const,
+        mediaAssetId: null,
+        scormPackageId: null,
+        externalUrl: "",
+      })),
+      createdAt: ago(i < 2 ? 8 + i * 7 : 40 + i * 5),
+      updatedAt: ago(i),
     })),
-    createdAt: ago(i < 2 ? 8 + i * 7 : 40 + i * 5),
-    updatedAt: ago(i),
-  }));
+  ];
 
   const tracks: LearningTrack[] = [
+    {
+      id: AURELIA_BRAND.trackId,
+      workspaceId,
+      name: "The Aurelia 60-Day Training Pilot",
+      description: "10 preloaded staff seats for The Aurelia Boutique Hotel in Fourways, Johannesburg.",
+      color: "mint",
+      courseIds: [aureliaCourse.id],
+      createdAt: ago(2),
+    },
     {
       id: uid(),
       workspaceId,
       name: "New Hire Onboarding",
       description: "Core orientation and security training required for all new employees.",
       color: "mint",
-      courseIds: [courses[0].id, courses[1].id],
+      courseIds: [courses[1].id, courses[2].id],
       createdAt: ago(30),
     },
     {
@@ -171,7 +268,7 @@ export function createSeedWorkspace(workspaceName = "Agency Master Workspace"): 
       name: "Leadership Accelerator",
       description: "Management, empathy, and high-trust communication skills for team leads.",
       color: "lavender",
-      courseIds: [courses[2].id, courses[3].id],
+      courseIds: [courses[3].id, courses[4].id],
       createdAt: ago(20),
     },
     {
@@ -180,16 +277,34 @@ export function createSeedWorkspace(workspaceName = "Agency Master Workspace"): 
       name: "Workplace Excellence",
       description: "Everyday productivity and cross-team collaboration essentials.",
       color: "blue",
-      courseIds: [courses[3].id, courses[4].id],
+      courseIds: [courses[4].id, courses[5].id],
       createdAt: ago(12),
     },
   ];
 
-  const learners: Learner[] = names.map((fullName, i) => {
+  const aureliaLearners: Learner[] = AURELIA_STAFF_SEATS.map((seat, idx) => ({
+    id: seat.id,
+    workspaceId,
+    companyId: AURELIA_BRAND.companyId,
+    name: `${seat.firstName} ${seat.lastName}`,
+    firstName: seat.firstName,
+    lastName: seat.lastName,
+    email: seat.email,
+    employeeNumber: seat.employeeNumber,
+    department: seat.department,
+    jobTitle: seat.jobTitle,
+    managerId: idx === 0 ? null : AURELIA_STAFF_SEATS[0].id,
+    trackId: AURELIA_BRAND.trackId,
+    status: "active",
+    color: seat.color,
+    createdAt: ago(2),
+  }));
+
+  const otherLearners: Learner[] = names.map((fullName, i) => {
     const [firstName, ...rest] = fullName.split(" ");
     const lastName = rest.join(" ");
     const compIdx = Math.floor(i / 4);
-    const company = companies[compIdx];
+    const company = companies[compIdx + 1];
     const domain = companyInfo[compIdx][2];
     return {
       id: uid(),
@@ -203,25 +318,41 @@ export function createSeedWorkspace(workspaceName = "Agency Master Workspace"): 
       department: departments[i % departments.length],
       jobTitle: jobTitles[i % jobTitles.length],
       managerId: null,
-      trackId: tracks[i % tracks.length].id,
+      trackId: tracks[1 + (i % 3)].id,
       status: i > 21 ? "invited" : "active",
       color: palettes[i % palettes.length],
       createdAt: ago(i < 6 ? 1 + i * 2 : 35 + i),
     };
   });
 
-  // Assign the first learner of each company (Team Lead) as manager of the other 3
-  for (let c = 0; c < companies.length; c++) {
-    const manager = learners[c * 4];
+  for (let c = 0; c < companyInfo.length; c++) {
+    const manager = otherLearners[c * 4];
     for (let k = 1; k < 4; k++) {
-      learners[c * 4 + k].managerId = manager.id;
+      otherLearners[c * 4 + k].managerId = manager.id;
     }
   }
 
+  const learners: Learner[] = [...aureliaLearners, ...otherLearners];
+
   const enrollments: Enrollment[] = [];
-  learners.forEach((learner, i) => {
+  AURELIA_STAFF_SEATS.forEach((seat, idx) => {
+    const doneLessons = aureliaCourse.lessons.slice(0, seat.initialCompletedLessons);
+    const progress = Math.round((doneLessons.length / aureliaCourse.lessons.length) * 100);
+    enrollments.push({
+      id: `aurelia-enr-${idx + 1}`,
+      workspaceId,
+      learnerId: seat.id,
+      courseId: aureliaCourse.id,
+      progress,
+      completedLessonIds: doneLessons.map((l) => l.id),
+      enrolledAt: ago(2),
+      completedAt: progress === 100 ? ago(0.5) : null,
+    });
+  });
+
+  otherLearners.forEach((learner, i) => {
     const track = tracks.find((t) => t.id === learner.trackId);
-    const courseIds = track ? track.courseIds : [courses[0].id];
+    const courseIds = track ? track.courseIds : [courses[1].id];
     courseIds.forEach((courseId, j) => {
       const course = courses.find((c) => c.id === courseId);
       if (!course) return;
@@ -247,16 +378,16 @@ export function createSeedWorkspace(workspaceName = "Agency Master Workspace"): 
   });
 
   const activities: Activity[] = [
-    { id: uid(), workspaceId, type: "enrollment", title: "Sophie joined a new course", description: "Workplace essentials", createdAt: ago(12 / 1440) },
-    { id: uid(), workspaceId, type: "completion", title: "James completed a course", description: "Cybersecurity fundamentals", createdAt: ago(48 / 1440) },
-    { id: uid(), workspaceId, type: "company", title: "A new company is on board", description: "Acme Studio · 4 learners", createdAt: ago(2 / 24) },
-    { id: uid(), workspaceId, type: "course", title: "You published a new course", description: "Leading with empathy", createdAt: ago(4 / 24) },
-    { id: uid(), workspaceId, type: "learner", title: "Emma joined the workspace", description: "Northstar Labs", createdAt: ago(1) },
+    { id: uid(), workspaceId, type: "company", title: "The Aurelia Boutique Hotel pilot activated", description: "10 staff seats allocated · 60-day pilot active", createdAt: ago(15 / 1440) },
+    { id: uid(), workspaceId, type: "completion", title: "Sipho Ndlovu earned Ready for Shift seal", description: "The Aurelia Hospitality Training Makeover · 300 XP", createdAt: ago(45 / 1440) },
+    { id: uid(), workspaceId, type: "completion", title: "Johan Venter completed all 4 shift lessons", description: "Food & Beverage · The Aurelia Boutique Hotel", createdAt: ago(2 / 24) },
+    { id: uid(), workspaceId, type: "course", title: "Published 5-Minute VIP Check-In SOP", description: "Includes 3D Welcome Showcase & Quiz", createdAt: ago(4 / 24) },
+    { id: uid(), workspaceId, type: "learner", title: "10 Aurelia Fourways staff seats preloaded", description: "Front Desk, Housekeeping & Food & Beverage", createdAt: ago(1) },
   ];
 
   return {
     workspace: { id: workspaceId, name: workspaceName },
-    user: { id: "local-admin", name: "Alex Morgan", email: "admin@agency-lms.local" },
+    user: { id: "local-admin", name: "Yolanda (Training Lead)", email: "ldcontentsolutions@gmail.com" },
     companies,
     learners,
     courses,

@@ -6,6 +6,7 @@ import { useMediaUrl } from "@/lib/use-media-url";
 import { Modal, Spinner } from "./ui";
 
 export const brandPresets = [
+  { name: "Aurelia Eucalyptus", primary: "#719B87", accent: "#E6CCAE" },
   { name: "LD Amber", primary: "#F79B2F", accent: "#0B2138" },
   { name: "LD Teal", primary: "#2BE0CE", accent: "#071A2E" },
   { name: "Deep Navy", primary: "#173655", accent: "#E6F4F9" },
@@ -91,6 +92,13 @@ export function CompanyMark({
     return (
       <span className={cls} style={{ background: company.brandAccent }}>
         <img src={url} alt={`${company.name} logo`} />
+      </span>
+    );
+  }
+  if (company.name.toLowerCase().includes("aurelia")) {
+    return (
+      <span className={cls} style={{ background: "#FAF6F0", border: "1px solid rgba(35,31,32,0.14)", padding: 4 }}>
+        <img src="/aurelia-key-icon.svg" alt="The Aurelia Boutique Hotel logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
       </span>
     );
   }

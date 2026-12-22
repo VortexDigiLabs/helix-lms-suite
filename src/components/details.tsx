@@ -35,6 +35,8 @@ import { PdfViewer, PresentationViewer, ScormPlayer, VideoViewer } from "./media
 import { Icon3D } from "./icons-3d";
 import { getSeededCourseCover } from "@/lib/cloudinary";
 import { useMediaUrl } from "@/lib/use-media-url";
+import { AURELIA_BRAND } from "@/lib/aurelia-demo-data";
+import { AureliaInteractiveLesson } from "./aurelia-interactive-lessons";
 
 function lessonTypeIcon(type: string) {
   return type === "video" ? <Film size={13} /> : type === "presentation" ? <Presentation size={13} /> : type === "pdf" ? <FileText size={13} /> : type === "scorm" ? <PackageOpen size={13} /> : <BookOpen size={13} />;
@@ -331,63 +333,75 @@ export function CourseDetail({
                   {lessonTypeLabel(lesson?.type || "text")} · {lesson?.duration} minute read
                 </span>
 
-                {lesson && (lesson.type || "text") === "video" && (
-                  <VideoViewer
-                    asset={data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId)}
-                    externalUrl={lesson.externalUrl}
-                    onComplete={() => void completeLesson()}
+                {course.id === AURELIA_BRAND.courseId && lesson ? (
+                  <AureliaInteractiveLesson
+                    lessonId={lesson.id}
+                    completedLessonIds={enrollment?.completedLessonIds || []}
+                    onCompleteLesson={() => void completeLesson()}
+                    onNavigateLessonIndex={(idx) => {
+                      setLessonIndex(idx);
+                      setError("");
+                    }}
                   />
-                )}
-                {lesson && (lesson.type || "text") === "presentation" && (
-                  data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId) ? (
-                    <PresentationViewer
-                      asset={data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId)!}
-                      onComplete={() => void completeLesson()}
-                    />
-                  ) : (
-                    <div className="media-empty"><Presentation size={28} /><p>Upload a presentation for this lesson.</p></div>
-                  )
-                )}
-                {lesson && (lesson.type || "text") === "pdf" && (
-                  data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId) ? (
-                    <PdfViewer asset={data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId)!} />
-                  ) : (
-                    <div className="media-empty"><FileText size={28} /><p>Upload a PDF for this lesson.</p></div>
-                  )
-                )}
-                {lesson && (lesson.type || "text") === "scorm" && (
-                  data.scormPackages.find((pkg) => pkg.id === lesson.scormPackageId) ? (
-                    <ScormPlayer
-                      pkg={data.scormPackages.find((pkg) => pkg.id === lesson.scormPackageId)!}
-                      enrollment={enrollment}
-                      learner={activeLearner || undefined}
-                      lesson={lesson}
-                      existingAttempt={existingScormAttempt}
-                      completed={done}
-                      onComplete={() => void completeLesson()}
-                      onCommitAttempt={(payload) => {
-                        if (!enrollment || !activeLearner || !lesson.scormPackageId) return;
-                        onScormCommit({
-                          enrollmentId: enrollment.id,
-                          learnerId: activeLearner.id,
-                          courseId: course.id,
-                          lessonId: lesson.id,
-                          packageId: lesson.scormPackageId,
-                          ...payload,
-                        });
-                      }}
-                    />
-                  ) : (
-                    <div className="media-empty"><PackageOpen size={28} /><p>Upload a SCORM package for this lesson.</p></div>
-                  )
-                )}
-                {(lesson?.type || "text") === "text" && (
+                ) : (
                   <>
-                    <div className="lesson-text">
-                      {renderTextWithLinks(lesson?.content || "This lesson is taking shape. Edit the course to add learning content.")}
-                    </div>
-                    {lesson?.externalUrl && /^https?:\/\//i.test(lesson.externalUrl) && (
-                      <a
+                    {lesson && (lesson.type || "text") === "video" && (
+                      <VideoViewer
+                        asset={data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId)}
+                        externalUrl={lesson.externalUrl}
+                        onComplete={() => void completeLesson()}
+                      />
+                    )}
+                    {lesson && (lesson.type || "text") === "presentation" && (
+                      data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId) ? (
+                        <PresentationViewer
+                          asset={data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId)!}
+                          onComplete={() => void completeLesson()}
+                        />
+                      ) : (
+                        <div className="media-empty"><Presentation size={28} /><p>Upload a presentation for this lesson.</p></div>
+                      )
+                    )}
+                    {lesson && (lesson.type || "text") === "pdf" && (
+                      data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId) ? (
+                        <PdfViewer asset={data.mediaAssets.find((asset) => asset.id === lesson.mediaAssetId)!} />
+                      ) : (
+                        <div className="media-empty"><FileText size={28} /><p>Upload a PDF for this lesson.</p></div>
+                      )
+                    )}
+                    {lesson && (lesson.type || "text") === "scorm" && (
+                      data.scormPackages.find((pkg) => pkg.id === lesson.scormPackageId) ? (
+                        <ScormPlayer
+                          pkg={data.scormPackages.find((pkg) => pkg.id === lesson.scormPackageId)!}
+                          enrollment={enrollment}
+                          learner={activeLearner || undefined}
+                          lesson={lesson}
+                          existingAttempt={existingScormAttempt}
+                          completed={done}
+                          onComplete={() => void completeLesson()}
+                          onCommitAttempt={(payload) => {
+                            if (!enrollment || !activeLearner || !lesson.scormPackageId) return;
+                            onScormCommit({
+                              enrollmentId: enrollment.id,
+                              learnerId: activeLearner.id,
+                              courseId: course.id,
+                              lessonId: lesson.id,
+                              packageId: lesson.scormPackageId,
+                              ...payload,
+                            });
+                          }}
+                        />
+                      ) : (
+                        <div className="media-empty"><PackageOpen size={28} /><p>Upload a SCORM package for this lesson.</p></div>
+                      )
+                    )}
+                    {(lesson?.type || "text") === "text" && (
+                      <>
+                        <div className="lesson-text">
+                          {renderTextWithLinks(lesson?.content || "This lesson is taking shape. Edit the course to add learning content.")}
+                        </div>
+                        {lesson?.externalUrl && /^https?:\/\//i.test(lesson.externalUrl) && (
+                          <a
                         href={lesson.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -405,6 +419,8 @@ export function CourseDetail({
                 )}
                 {(lesson?.type || "text") !== "text" && lesson?.content && (
                   <div className="lesson-text media-notes">{renderTextWithLinks(lesson.content)}</div>
+                )}
+                  </>
                 )}
 
                 {error && <p className="form-error" role="alert">{error}</p>}

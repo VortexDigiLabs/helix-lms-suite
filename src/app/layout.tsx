@@ -2,20 +2,23 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./ld-theme.css";
+import "./aurelia.css";
 
 export const metadata: Metadata = {
-  title: "Helix LMS Suite — LD Content Solutions",
+  title: "The Aurelia Boutique Hotel | Fourways, Johannesburg & Helix LMS Staff Portal",
   description:
-    "Enterprise multi-tenant corporate learning management system by LD Content Solutions. White-label branding, learning tracks, SCORM, and HR compliance reporting.",
-  applicationName: "Helix LMS Suite",
-  icons: { icon: "/icon.svg" },
+    "The Aurelia Boutique Hotel in Fourways, Johannesburg, integrated with its white-labelled staff training portal. Powered by Helix LMS Suite | Interactive Training by LD Content Solutions.",
+  applicationName: "The Aurelia Staff Training",
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/aurelia-key-icon.svg", apple: "/aurelia-key-icon.svg" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-ZA">
       <head>
-        <meta name="theme-color" content="#050F24" />
+        <meta name="theme-color" content="#719B87" />
+        <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

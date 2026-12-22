@@ -1,11 +1,5 @@
-import LmsApp from "@/components/lms-app";
-import type { View } from "@/lib/types";
+import AureliaHome from "@/components/aurelia/AureliaHome";
 
-export const dynamic = "force-dynamic";
-
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
-  const params = await searchParams;
-  const views: View[] = ["dashboard", "companies", "learners", "courses", "tracks", "backup"];
-  const view: View = views.includes((params.view || "") as View) ? (params.view as View) : "dashboard";
-  return <LmsApp initialView={view} />;
+export default function HomePage() {
+  return <AureliaHome />;
 }

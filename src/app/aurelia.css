@@ -1,0 +1,385 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/aurelia/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/aurelia/fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/aurelia/fonts/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@theme {
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+  --color-cream: #faf6f0;
+  --color-sand: #e6ccae;
+  --color-terracotta: #a53327;
+  --color-amber: #fa9749;
+  --color-sage: #b2c3a1;
+  --color-eucalyptus: #719b87;
+  --color-plum: #966d7e;
+  --color-ink: #231f20;
+  --shadow-card: 0 30px 70px -42px rgb(35 31 32 / 0.45);
+  --shadow-drawer: -30px 0 80px -30px rgb(35 31 32 / 0.55);
+}
+
+.aurelia-site {
+  background-color: #faf6f0;
+  color: #231f20;
+  font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.aurelia-site h1,
+.aurelia-site h2,
+.aurelia-site h3,
+.aurelia-site h4 {
+  text-wrap: balance;
+}
+
+.aurelia-site ::selection {
+  background-color: #a53327;
+  color: #faf6f0;
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(35 31 32 / 0.55) 0%,
+      rgb(35 31 32 / 0.14) 24%,
+      rgb(35 31 32 / 0.2) 52%,
+      rgb(35 31 32 / 0.86) 100%
+    ),
+    linear-gradient(
+      102deg,
+      rgb(35 31 32 / 0.62) 0%,
+      rgb(35 31 32 / 0.36) 34%,
+      rgb(35 31 32 / 0.06) 66%,
+      rgb(35 31 32 / 0.12) 100%
+    ),
+    linear-gradient(
+      102deg,
+      rgb(70 104 92 / 0.6) 0%,
+      rgb(113 155 135 / 0.32) 46%,
+      rgb(113 155 135 / 0.08) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgb(35 31 32 / 0.52) 0%,
+        rgb(35 31 32 / 0.2) 22%,
+        rgb(35 31 32 / 0.46) 52%,
+        rgb(35 31 32 / 0.9) 100%
+      ),
+      linear-gradient(
+        108deg,
+        rgb(70 104 92 / 0.58) 0%,
+        rgb(113 155 135 / 0.24) 58%,
+        rgb(35 31 32 / 0.12) 100%
+      );
+  }
+}
+
+.plum-panel {
+  background-color: #966d7e;
+  background-image: linear-gradient(140deg, rgb(35 31 32 / 0.14) 0%, rgb(35 31 32 / 0.24) 100%);
+}
+
+.footer-surface {
+  background-color: #719b87;
+}
+
+.footer-scrim {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(178 195 161 / 0.16) 0%, rgb(178 195 161 / 0) 58%),
+    linear-gradient(180deg, rgb(35 31 32 / 0.3) 0%, rgb(35 31 32 / 0.37) 52%, rgb(35 31 32 / 0.46) 100%);
+}
+
+.bg-plum-deep {
+  background-color: #966d7e;
+  background-image: linear-gradient(rgb(35 31 32 / 0.18), rgb(35 31 32 / 0.18));
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes aurelia-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: aurelia-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.drawer-panel {
+  animation: drawer-in 0.46s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu-enter {
+  animation: menu-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.quote-enter {
+  animation: quote-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-line {
+  animation: scroll-line 2.6s ease-in-out infinite;
+}
+
+@keyframes mia-wave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.mia-wave-bar {
+  transform-origin: center;
+  animation: mia-wave 0.9s ease-in-out infinite;
+}
+
+.nice-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(35 31 32 / 0.25) transparent;
+}
+
+.nice-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.nice-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgb(35 31 32 / 0.22);
+}
+
+/* Scoped utilities for Aurelia Staff Training mobile companion portal */
+.aurelia-mobile-portal {
+  font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  scrollbar-width: none;
+}
+
+.aurelia-mobile-portal *,
+.aurelia-mobile-portal {
+  scrollbar-width: none;
+}
+
+.aurelia-mobile-portal *::-webkit-scrollbar,
+.aurelia-mobile-portal::-webkit-scrollbar {
+  display: none;
+}
+
+.aurelia-mobile-portal .font-display {
+  font-family: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+}
+
+.aurelia-mobile-portal input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 99px;
+  background: #e6ccae;
+  outline: none;
+}
+
+.aurelia-mobile-portal input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #a53327;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.aurelia-mobile-portal input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #a53327;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.aurelia-mobile-portal .perspective {
+  perspective: 900px;
+}
+
+.aurelia-mobile-portal .preserve3d {
+  transform-style: preserve-3d;
+}
+
+.aurelia-mobile-portal .backface {
+  backface-visibility: hidden;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sealIn {
+  0% {
+    transform: scale(0.6) rotate(-10deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.aurelia-mobile-portal .wavebar {
+  transform-origin: center;
+  animation: wave 1s ease-in-out infinite;
+}
+
+/* Override unlayered globals.css `button { color: inherit }` inside the mobile portal */
+.aurelia-mobile-portal button.text-white {
+  color: #ffffff;
+}
+.aurelia-mobile-portal button.text-\[\#FAF6F0\] {
+  color: #faf6f0;
+}
+.aurelia-mobile-portal button.text-\[\#231F20\] {
+  color: #231f20;
+}
+.aurelia-mobile-portal button.text-\[\#2F5D4A\] {
+  color: #2f5d4a;
+}
+.aurelia-mobile-portal button.text-black\/60 {
+  color: rgb(0 0 0 / 0.6);
+}
+.aurelia-mobile-portal button.text-black\/40 {
+  color: rgb(0 0 0 / 0.4);
+}

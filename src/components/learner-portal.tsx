@@ -1,6 +1,7 @@
 "use client";
 import { Award, BookOpen, CheckCircle2, Clock3, LogOut, Play, Route } from "lucide-react";
 import type { Company, Course, Learner, WorkspaceData } from "@/lib/types";
+import { AURELIA_BRAND } from "@/lib/aurelia-demo-data";
 import { CompanyMark, brandStyle, getContrastColor } from "./branding";
 import { Avatar, Badge, EmptyState, Progress } from "./ui";
 
@@ -44,14 +45,38 @@ export function LearnerPortal({
     ? Math.round(enrolled.reduce((sum, e) => sum + e.progress, 0) / enrolled.length)
     : 0;
 
-  const primary = company?.brandPrimary || "#35684f";
-  const secondary = company?.brandAccent || "#e8f0df";
-  const primaryInk = getContrastColor(primary);
-  const secondaryInk = getContrastColor(secondary);
+  const isAurelia = company?.id === AURELIA_BRAND.companyId;
+  const primary = isAurelia ? AURELIA_BRAND.colors.terracotta : company?.brandPrimary || "#35684f";
+  const secondary = isAurelia ? AURELIA_BRAND.colors.sand : company?.brandAccent || "#e8f0df";
+  const primaryInk = isAurelia ? AURELIA_BRAND.colors.canvas : getContrastColor(primary);
+  const secondaryInk = isAurelia ? AURELIA_BRAND.colors.charcoal : getContrastColor(secondary);
 
   return (
-    <div className="learner-portal branded" style={brandStyle(company)}>
-      <header className="learner-topbar" style={{ borderBottomColor: secondary }}>
+    <div
+      className="learner-portal branded"
+      style={{
+        ...brandStyle(company),
+        ...(isAurelia
+          ? {
+              background: AURELIA_BRAND.colors.canvas,
+              color: AURELIA_BRAND.colors.charcoal,
+              minHeight: "100vh",
+            }
+          : {}),
+      }}
+    >
+      <header
+        className="learner-topbar"
+        style={{
+          borderBottomColor: isAurelia ? AURELIA_BRAND.colors.eucalyptus : secondary,
+          ...(isAurelia
+            ? {
+                background: AURELIA_BRAND.colors.eucalyptus,
+                color: AURELIA_BRAND.colors.canvas,
+              }
+            : {}),
+        }}
+      >
         <div className="learner-brand-lockup">
           {company ? (
             <CompanyMark company={company} size="md" />
@@ -59,8 +84,12 @@ export function LearnerPortal({
             <Avatar name={learner.name} color={learner.color} />
           )}
           <div>
-            <strong>{company?.name || data.workspace.name}</strong>
-            <small>Employee Learning Portal</small>
+            <strong style={isAurelia ? { color: AURELIA_BRAND.colors.canvas } : undefined}>
+              {company?.name || data.workspace.name}
+            </strong>
+            <small style={isAurelia ? { color: "rgba(250,246,240,0.88)" } : undefined}>
+              {isAurelia ? "Fourways Staff Training Portal · 60-Day Pilot" : "Employee Learning Portal"}
+            </small>
           </div>
         </div>
         <div className="learner-topbar-right">
@@ -205,6 +234,19 @@ export function LearnerPortal({
             </div>
           )}
         </section>
+
+        <footer
+          style={{
+            marginTop: 32,
+            paddingTop: 18,
+            borderTop: `1px solid ${isAurelia ? AURELIA_BRAND.colors.sand : "rgba(255,255,255,0.12)"}`,
+            textAlign: "center",
+            fontSize: 12,
+            opacity: 0.85,
+          }}
+        >
+          {AURELIA_BRAND.publicCredit}
+        </footer>
       </main>
     </div>
   );
